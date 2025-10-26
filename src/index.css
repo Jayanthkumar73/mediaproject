@@ -1,0 +1,180 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Open Creatives Brand Colors - Light Mode */
+    --background: 0 0% 100%;
+    --foreground: 200 15% 20%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 200 15% 20%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 200 15% 20%;
+
+    /* Brand Primary - Deep Blue #22529b */
+    --primary: 212 64% 37%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Brand Accent - Teal #2ac4b6 */
+    --accent: 175 65% 47%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* Brand Slate - #414b52 */
+    --secondary: 200 15% 29%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 200 15% 40%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 175 65% 47%;
+
+    --radius: 1rem;
+
+    /* Futuristic Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(175 65% 47%) 0%, hsl(212 64% 37%) 100%);
+    --gradient-glow: linear-gradient(135deg, hsl(175 65% 47% / 0.2) 0%, hsl(212 64% 37% / 0.2) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(212 64% 37%) 0%, hsl(200 15% 29%) 100%);
+    
+    /* Shadows & Glows */
+    --shadow-glow-teal: 0 0 40px hsl(175 65% 47% / 0.3);
+    --shadow-glow-blue: 0 0 40px hsl(212 64% 37% / 0.3);
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    
+    /* Animations */
+    --transition-smooth: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    /* Dark Mode - Futuristic Cyberpunk Theme */
+    --background: 200 20% 8%;
+    --foreground: 0 0% 95%;
+
+    --card: 200 20% 10%;
+    --card-foreground: 0 0% 95%;
+
+    --popover: 200 20% 10%;
+    --popover-foreground: 0 0% 95%;
+
+    --primary: 175 75% 50%;
+    --primary-foreground: 200 20% 8%;
+    
+    --accent: 175 85% 55%;
+    --accent-foreground: 200 20% 8%;
+    
+    --secondary: 200 15% 18%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 200 15% 15%;
+    --muted-foreground: 0 0% 70%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 200 15% 20%;
+    --input: 200 15% 20%;
+    --ring: 175 75% 50%;
+
+    /* Dark Mode Futuristic Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(175 85% 55%) 0%, hsl(212 70% 50%) 100%);
+    --gradient-glow: linear-gradient(135deg, hsl(175 85% 55% / 0.3) 0%, hsl(212 70% 50% / 0.3) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(212 70% 20%) 0%, hsl(200 20% 8%) 100%);
+    
+    /* Enhanced Glows for Dark Mode */
+    --shadow-glow-teal: 0 0 60px hsl(175 85% 55% / 0.5), 0 0 100px hsl(175 85% 55% / 0.2);
+    --shadow-glow-blue: 0 0 60px hsl(212 70% 50% / 0.5), 0 0 100px hsl(212 70% 50% / 0.2);
+    --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism - Light Mode */
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .glass-strong {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* Glassmorphism - Dark Mode */
+  .dark .glass {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(42, 196, 182, 0.2);
+  }
+  
+  .dark .glass-strong {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border: 1px solid rgba(42, 196, 182, 0.3);
+  }
+  
+  /* Gradient Text */
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  /* Glow Effects */
+  .glow-teal {
+    box-shadow: var(--shadow-glow-teal);
+  }
+  
+  .glow-blue {
+    box-shadow: var(--shadow-glow-blue);
+  }
+  
+  /* 3D Transform */
+  .transform-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+  }
+
+  /* 3D Card Effect */
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.320, 1);
+  }
+
+  .card-3d:hover {
+    transform: rotateY(5deg) rotateX(5deg) translateZ(20px);
+  }
+}
